@@ -4,8 +4,8 @@ import { Clock, MapPin, User } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { useAuth } from '@src/providers/AuthProvider';
-import { Panel, Stats } from '@src/features/student/components/AcademicParts';
-import { attendanceRate, courses, ipk, ipsHistory, nextClass, toMin, totalSks } from '@src/features/student/data/academic';
+import { Panel, Stats } from '@src/components/features/AcademicParts';
+import { attendanceRate, courses, ipk, ipsHistory, nextClass, toMin, totalSks } from '@src/pages/student/data/academic';
 
 export default function DashboardPage() {
   const { user } = useAuth();

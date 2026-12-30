@@ -1,12 +1,25 @@
 ARG NODE_VERSION=26
 ARG NGINX_VERSION=stable-alpine
 
-FROM node:${NODE_VERSION}-slim AS deps
+FROM node:${NODE_VERSION}-slim AS node-base
 WORKDIR /app
-COPY package.json ./
-RUN npm i --legacy-peer-deps
+RUN chown 1000:1000 /app
 
-FROM deps AS builder
+USER 1000:1000
+
+COPY --chown=1000:1000 package*.json .npmrc* ./
+RUN if [ -f package-lock.json ]; then \
+      npm ci --legacy-peer-deps; \
+    else \
+      npm install --legacy-peer-deps; \
+    fi
+
+FROM node-base AS dev
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host"]
+
+
+FROM node-base AS builder
 ARG BUILD_MODE=development
 ARG VITE_APP_API
 ARG VITE_ADMIN_EMAIL

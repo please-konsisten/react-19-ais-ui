@@ -1,4 +1,5 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import type { ReactNode } from "react";
+import { createBrowserRouter, Navigate, Outlet } from "react-router";
 
 import ErrorPage from '@src/shared/pages/ErrorPage';
 import AppLayout from '@src/layouts/AppLayout';
@@ -20,21 +21,22 @@ export const router = createBrowserRouter([
           {
             path: 'login',
             lazy: async () => {
-              const page = await import('@src/features/auth/pages/LoginPage');
+              const page = await import('@src/pages/auth/LoginPage');
               return { Component: page.default };
             },
           },
           {
             path: 'register',
             lazy: async () => {
-              const page = await import('@src/features/auth/pages/RegisterPage');
+              const page = await import('@src/pages/auth/RegisterPage');
               return { Component: page.default };
             },
           },
           {
             path: 'account-help',
             lazy: async () => {
-              const page = await import('@src/features/auth/pages/AccountHelpPage');
+              const page =
+                await import('@src/pages/auth/AccountHelpPage');
               return { Component: page.default };
             },
           },
@@ -64,7 +66,11 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    path: '*',
-    element: <Navigate to="/dashboard" replace />,
+    path: "/404",
+    element: <ErrorPage />,
+  },
+  {
+    path: "*",
+    element: <Navigate to="/404" replace />,
   },
 ]);
