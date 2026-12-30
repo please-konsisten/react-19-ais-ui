@@ -1,4 +1,14 @@
 services:
+  dev:
+    user: node
+    working_dir: /app
+    build:
+      context: .
+      target: dev 
+    volumes:
+      - .:/app
+    ports:
+      - "5173:5173"
   web:
     build:
       context: .
@@ -8,11 +18,9 @@ services:
         - VITE_APP_API=${VITE_APP_API}
         - VITE_ADMIN_EMAIL=${VITE_ADMIN_EMAIL}
         - VITE_ADMIN_WHATSAPP=${VITE_ADMIN_WHATSAPP}
-    image: ais-ui:latest
-    container_name: ais-ui-web
+    container_name: react-19-ais-ui
     ports:
       - "8080:80"
-    restart: unless-stopped
   
   # docker compose run --rm node npm install --legacy-peer-deps
   node:

@@ -1,10 +1,14 @@
-import ErrorPage from "@src/pages/error/ErrorPage";
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 
-import { useAuth } from '@src/contexts/AuthContext';
-import AppLayout from '@src/components/layouts/AppLayout';
+import { useAuth } from "@src/contexts/AuthContext";
+import AppLayout from "@src/components/layouts/AppLayout";
 import AuthLayout from "@src/components/layouts/AuthLayout";
+import ErrorPage from "@src/pages/error/ErrorPage";
+
+import { studentRoutes } from "./student";
+import { teacherRoutes } from "./teacher";
+import { adminRoutes } from "./admin";
 
 function ProtectedRoute({ children }: { children?: ReactNode }) {
   const { user, loading } = useAuth();
@@ -30,7 +34,6 @@ export const router = createBrowserRouter([
       {
         element: <AuthLayout />,
         children: [
-
           {
             path: "login",
             lazy: async () => {
@@ -48,38 +51,39 @@ export const router = createBrowserRouter([
           {
             path: "account-help",
             lazy: async () => {
-              const accountHelpPage = await import("@src/pages/auth/AccountHelpPage");
+              const accountHelpPage =
+                await import("@src/pages/auth/AccountHelpPage");
               return { Component: accountHelpPage.default };
             },
           },
           {
             path: "",
             element: <Navigate to="/login" replace />,
-          }
-        ]
+          },
+        ],
       },
     ],
   },
   {
-    element: <ProtectedRoute />,
+    // element: <ProtectedRoute />,
     ErrorBoundary: ErrorPage,
     children: [
       {
         element: <AppLayout />,
         children: [
-          {
-            path: "dashboard",
-            lazy: async () => {
-              const dashboardPage = await import("@src/pages/app/DashboardPage");
-              return { Component: dashboardPage.default };
-            },
-          },
-        ]
+          ...studentRoutes,
+          ...teacherRoutes,
+          ...adminRoutes,
+        ],
       },
     ],
   },
   {
+    path: "/404",
+    element: <ErrorPage />,
+  },
+  {
     path: "*",
-    element: <Navigate to="/dashboard" replace />,
+    element: <Navigate to="/404" replace />,
   },
 ]);
