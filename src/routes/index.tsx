@@ -4,7 +4,7 @@ import ErrorPage from '@src/shared/pages/ErrorPage';
 import AppLayout from '@src/layouts/AppLayout';
 import AuthLayout from '@src/layouts/AuthLayout';
 
-import { GuestRoute, ProtectedRoute } from './ProtectedRoute';
+import { GuestRoute, ProtectedRoute } from '../providers/ProtectedRoute';
 import { studentRoutes } from './student.routes';
 import { lecturerRoutes } from './lecturer.routes';
 import { adminRoutes } from './admin.routes';
@@ -47,7 +47,7 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <ProtectedRoute />,
+    // element: <ProtectedRoute />,
     ErrorBoundary: ErrorPage,
     children: [
       {

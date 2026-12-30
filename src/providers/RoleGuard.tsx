@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
 
-import { useAuth } from '@src/app/providers/AuthProvider';
+import { useAuth } from '@src/providers/AuthProvider';
 import type { Role } from '@src/types/auth';
 
 // Hanya untuk UX (menyembunyikan halaman). Keputusan keamanan tetap di backend.

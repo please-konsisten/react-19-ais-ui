@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router';
 
-import { useAuth } from '@src/app/providers/AuthProvider';
+import { useAuth } from '@src/providers/AuthProvider';
 
 export function ProtectedRoute({ children }: { children?: ReactNode }) {
   const { user, loading } = useAuth();

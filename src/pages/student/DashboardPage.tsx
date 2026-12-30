@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Clock, MapPin, User } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { useAuth } from '@src/app/providers/AuthProvider';
+import { useAuth } from '@src/providers/AuthProvider';
 import { Panel, Stats } from '@src/features/student/components/AcademicParts';
 import { attendanceRate, courses, ipk, ipsHistory, nextClass, toMin, totalSks } from '@src/features/student/data/academic';
 

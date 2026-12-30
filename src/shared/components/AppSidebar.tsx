@@ -3,7 +3,7 @@ import {
   useSidebar
 } from "@src/components/ui/sidebar";
 import { useLocation } from "react-router";
-import { useAuth } from "@src/app/providers/AuthProvider";
+import { useAuth } from "@src/providers/AuthProvider";
 import { navByRole } from "@src/config/navigation";
 import { AppSidebarContent, AppSidebarFooter, AppSidebarHeader } from "./SidebarParts";
 import { Menu } from "lucide-react";

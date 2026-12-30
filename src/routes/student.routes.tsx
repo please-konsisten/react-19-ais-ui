@@ -4,7 +4,7 @@ export const studentRoutes: RouteObject[] = [
   {
     path: 'dashboard',
     lazy: async () => {
-      const page = await import('@src/features/student/pages/DashboardPage');
+      const page = await import('@src/pages/student/DashboardPage');
       return { Component: page.default };
     },
   },

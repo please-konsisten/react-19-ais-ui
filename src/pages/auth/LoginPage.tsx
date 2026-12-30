@@ -1,7 +1,7 @@
 import { useActionState } from 'react';
 import { Link, useLocation } from 'react-router';
 
-import { useAuth } from '@src/app/providers/AuthProvider';
+import { useAuth } from '@src/providers/AuthProvider';
 import { getErrorMessage } from '@src/shared/lib/api';
 import { Card, CardContent, CardFooter, CardHeader } from '@src/components/ui/card';
 
