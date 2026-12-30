@@ -2,7 +2,7 @@ import { useActionState } from 'react';
 import { Link, useLocation } from 'react-router';
 
 import { useAuth } from '@src/providers/AuthProvider';
-import { getErrorMessage } from '@src/shared/lib/api';
+import { getErrorMessage } from '@src/lib/api';
 import { Card, CardContent, CardFooter, CardHeader } from '@src/components/ui/card';
 
 interface LoginActionState {

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { SidebarProvider } from "@src/components/ui/sidebar";
-import AppSidebar from "@src/shared/components/AppSidebar";
+import AppSidebar from "@src/components/features/AppSidebar";
 import { Outlet } from "react-router";
-import AppHeader from "@src/shared/components/AppHeader";
+import AppHeader from "@src/components/features/AppHeader";
 import "@src/index.css";
 
 export default function AppLayout() {

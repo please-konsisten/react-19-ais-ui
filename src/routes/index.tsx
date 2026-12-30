@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 
-import ErrorPage from '@src/shared/pages/ErrorPage';
+import ErrorPage from '@src/pages/error/ErrorPage';
 import AppLayout from '@src/layouts/AppLayout';
 import AuthLayout from '@src/layouts/AuthLayout';
 
@@ -59,7 +59,7 @@ export const router = createBrowserRouter([
       {
         path: '403',
         lazy: async () => {
-          const page = await import('@src/shared/pages/ForbiddenPage');
+          const page = await import('@src/pages/error/ForbiddenPage');
           return { Component: page.default };
         },
       },

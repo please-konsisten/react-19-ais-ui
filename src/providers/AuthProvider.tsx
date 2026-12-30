@@ -5,7 +5,7 @@ import api, {
   refreshAccessToken,
   setAccessToken,
   setAuthFailureHandler,
-} from '@src/shared/lib/api';
+} from '@src/lib/api';
 import type { User } from '@src/types/auth';
 
 interface LoginCredentials {

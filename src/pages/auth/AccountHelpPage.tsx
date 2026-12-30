@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router';
 
-import ContactAdminButtons from '@src/shared/components/ContactAdminButtons';
+import ContactAdminButtons from '@src/components/features/ContactAdminButtons';
 import { Card, CardContent, CardFooter, CardHeader } from '@src/components/ui/card';
 
 type HelpType = 'forgot-password' | 'forgot-email' | 'locked' | 'other';

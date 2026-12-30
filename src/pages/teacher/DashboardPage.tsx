@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 import { Clock, MapPin, User } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-import { useAuth } from '@src/contexts/AuthContext';
+import { useAuth } from '@src/providers/AuthProvider';
 import { Panel, Stats } from '@src/components/features/AcademicParts';
-import { attendanceRate, courses, ipk, ipsHistory, nextClass, toMin, totalSks } from '@src/data/academic';
+import { attendanceRate, courses, ipk, ipsHistory, nextClass, toMin, totalSks } from '@src/pages/student/data/academic';
 
 export default function DashboardPage() {
   const { user } = useAuth();
